@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>Contact & Locations | Greyson Medical Hospital Norfolk, VA</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #0b5e7e;
+      --primary-light: #e0f2fe;
+      --primary-dark: #064663;
+      --secondary: #023047;
+      --accent: #c44536;
+      --success: #2d6a4f;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --bg-body: #f8fafc;
+      --white: #ffffff;
+      --radius-lg: 24px;
+      --radius-md: 12px;
+      --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
+      --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--secondary);
+      color: var(--white);
+      padding: 10px 0;
+      font-size: 0.75rem;
+    }
+    .top-bar-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .top-bar-flex {
+        flex-direction: column;
+        text-align: center;
+        gap: 5px;
+      }
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--secondary);
+      text-decoration: none;
+    }
+    .nav-logo span {
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary);
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--secondary);
+      padding: 5px;
+    }
+
+    @media (max-width: 992px) {
+      .menu-toggle {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        flex-direction: column;
+        gap: 0;
+        padding: 20px 0;
+        box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+        z-index: 999;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .nav-links li {
+        width: 100%;
+        text-align: center;
+        padding: 14px 0;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .nav-links li:last-child {
+        border-bottom: none;
+      }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      font-size: 0.95rem;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, #e6f4fa 0%, #cbe5f0 100%);
+      padding: 70px 0 60px;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 3rem;
+      color: var(--secondary);
+      margin-bottom: 16px;
+    }
+    .page-header p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    /* Contact Grid */
+    .contact-section {
+      padding: 80px 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    /* Contact Info Cards */
+    .info-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 35px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #eef2ff;
+    }
+    .info-card h3 {
+      font-size: 1.4rem;
+      color: var(--secondary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .info-card h3 i {
+      color: var(--primary);
+      font-size: 1.6rem;
+    }
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f4f9;
+    }
+    .contact-detail:last-child {
+      border-bottom: none;
+    }
+    .contact-detail i {
+      width: 35px;
+      height: 35px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1rem;
+    }
+    .contact-detail div strong {
+      display: block;
+      color: var(--text-main);
+    }
+    .contact-detail div span, .contact-detail div a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .contact-detail div a:hover {
+      color: var(--primary);
+    }
+
+    /* Department Contacts */
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .dept-item {
+      background: var(--bg-body);
+      padding: 15px;
+      border-radius: var(--radius-md);
+    }
+    .dept-item h4 {
+      font-size: 0.95rem;
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+    .dept-item p {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Contact Form */
+    .form-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #eef2ff;
+    }
+    .form-card h3 {
+      font-size: 1.6rem;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+    .form-card p {
+      color: var(--text-muted);
+      margin-bottom: 25px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(11,94,126,0.1);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .success-message {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 15px;
+      border-radius: var(--radius-md);
+      margin-top: 20px;
+      display: none;
+    }
+
+    /* Map Section */
+    .map-section {
+      padding: 0 0 80px 0;
+    }
+    .map-container {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid #eef2ff;
+    }
+    .map-placeholder {
+      background: #e2e8f0;
+      height: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    }
+    .map-placeholder i {
+      font-size: 4rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+    .map-placeholder p {
+      font-size: 0.9rem;
+    }
+
+    /* Hours Section */
+    .hours-section {
+      background: var(--bg-body);
+      padding: 60px 0;
+    }
+    .hours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .hours-card {
+      background: var(--white);
+      padding: 30px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+    }
+    .hours-card i {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+    .hours-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: var(--secondary);
+    }
+    .hours-card ul {
+      list-style: none;
+    }
+    .hours-card ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f4f9;
+      display: flex;
+      justify-content: space-between;
+    }
+    .hours-card ul li:last-child {
+      border-bottom: none;
+    }
+
+    /* CTA */
+    .cta-section {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    /* Footer */
+    footer {
+      background: #011627;
+      color: #a0b3c9;
+      padding: 70px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 45px;
+      margin-bottom: 55px;
+    }
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+    .footer-col ul li a {
+      color: inherit;
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .footer-col ul li a:hover {
+      color: var(--primary-light);
+    }
+    .social-icons {
+      display: flex;
+      gap: 18px;
+      font-size: 1.2rem;
+      margin-top: 20px;
+    }
+    @media (max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+    @media (max-width: 580px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .social-icons {
+        justify-content: center;
+      }
+      .dept-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-card {
+        padding: 25px;
+      }
+      .info-card {
+        padding: 25px;
+      }
+    }
+    @media (max-width: 768px) {
+      .page-header h1 {
+        font-size: 2.2rem;
+      }
+    }
+    .active-page {
+      color: var(--primary) !important;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="container top-bar-flex">
+      <div><i class="fas fa-clock"></i> <strong>ER Wait Time:</strong> <span style="color:#6ee7b7">12 Minutes</span></div>
+      <div>
+        <span style="margin-right:15px"><i class="fas fa-phone-alt"></i> (757) 555-8200</span>
+        <a href="tel:911" style="color: #fda4af; text-decoration:none; font-weight:800"><i class="fas fa-ambulance"></i> EMERGENCY: 911</a>
+      </div>
+    </div>
+  </div>
+
+  <nav>
+    <div class="container nav-flex">
+      <a href="index.html" class="nav-logo">Greyson<span>Medical</span></a>
+      <button class="menu-toggle" aria-label="Menu" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="Services.html">Medical Services</a></li>
+        <li><a href="Contact.html" class="active active-page">Find a Doctor</a></li>
+        <li><a href="About.html">Our History</a></li>
+        <li><a href="Portal.html" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Patient Portal</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <span class="badge">We're Here for You</span>
+      <h1>Contact & Locations</h1>
+      <p>Multiple convenient locations across Hampton Roads. Reach us by phone, email, or visit our main campus in Norfolk.</p>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Left Column - Contact Info -->
+        <div>
+          <div class="info-card">
+            <h3><i class="fas fa-hospital"></i> Main Campus</h3>
+            <div class="contact-detail">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>Address</strong>
+                <span>2000 Colonial Avenue, Norfolk, VA 23507</span>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-phone"></i>
+              <div>
+                <strong>Main Switchboard</strong>
+                <a href="tel:7575558200">(757) 555-8200</a>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-fax"></i>
+              <div>
+                <strong>Fax</strong>
+                <span>(757) 555-8299</span>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:care@greysonmedical.org">care@greysonmedical.org</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3><i class="fas fa-ambulance"></i> 24/7 Emergency & Urgent Care</h3>
+            <div class="contact-detail">
+              <i class="fas fa-phone-alt"></i>
+              <div>
+                <strong>Emergency Department</strong>
+                <a href="tel:7575558400">(757) 555-8400</a>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <i class="fas fa-truck-medical"></i>
+              <div>
+                <strong>For Emergencies</strong>
+                <a href="tel:911" style="color: var(--accent); font-weight: 700;">Call 911 Immediately</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <h3><i class="fas fa-stethoscope"></i> Department Direct Lines</h3>
+            <div class="dept-grid">
+              <div class="dept-item"><h4>Appointments</h4><p>(757) 555-8222</p></div>
+              <div class="dept-item"><h4>Physician Referral</h4><p>(757) 555-8300</p></div>
+              <div class="dept-item"><h4>Billing & Insurance</h4><p>(757) 555-8250</p></div>
+              <div class="dept-item"><h4>Medical Records</h4><p>(757) 555-8260</p></div>
+              <div class="dept-item"><h4>Human Resources</h4><p>(757) 555-8280</p></div>
+              <div class="dept-item"><h4>Volunteer Services</h4><p>(757) 555-8270</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column - Contact Form -->
+        <div>
+          <div class="form-card">
+            <h3>Send a Message</h3>
+            <p>For non-urgent inquiries, please fill out the form below. Our team will respond within 24-48 hours.</p>
+            <form id="contactForm">
+              <div class="form-group">
+                <input type="text" id="fullName" placeholder="Full Name *" required>
+              </div>
+              <div class="form-group">
+                <input type="email" id="email" placeholder="Email Address *" required>
+              </div>
+              <div class="form-group">
+                <input type="tel" id="phone" placeholder="Phone Number">
+              </div>
+              <div class="form-group">
+                <select id="department">
+                  <option value="">Select Department</option>
+                  <option>General Inquiry</option>
+                  <option>Appointment Request</option>
+                  <option>Billing Question</option>
+                  <option>Medical Records</option>
+                  <option>Patient Experience</option>
+                  <option>Career Opportunities</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <textarea id="message" placeholder="How can we help you? *" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%;"><i class="fas fa-paper-plane"></i> Send Message</button>
+              <div id="formSuccess" class="success-message">
+                <i class="fas fa-check-circle"></i> Thank you! Your message has been sent. A representative will contact you shortly.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-section">
+    <div class="container">
+      <div class="map-container">
+        <div class="map-placeholder">
+          <i class="fas fa-map-marked-alt"></i>
+          <p><strong>Greyson Medical Hospital - Main Campus</strong><br>2000 Colonial Avenue, Norfolk, VA 23507</p>
+          <p style="font-size: 0.8rem; margin-top: 10px;">📍 Interactive map: Located near I-264, exit 9. Free parking available in Garage B.</p>
+          <a href="https://maps.google.com/?q=2000+Colonial+Ave+Norfolk+VA" target="_blank" style="margin-top: 15px; color: var(--primary); text-decoration: none; font-weight: 600;">Open in Google Maps →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hours-section">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: 50px;">
+        <h2 style="font-size: 2rem; color: var(--secondary);">Hours of Operation</h2>
+        <p style="color: var(--text-muted);">We're here when you need us</p>
+      </div>
+      <div class="hours-grid">
+        <div class="hours-card">
+          <i class="fas fa-clock"></i>
+          <h4>Emergency Department</h4>
+          <ul>
+            <li><span>24/7</span><span>Open 365 Days</span></li>
+            <li><span>Trauma Team</span><span>Always Available</span></li>
+          </ul>
+        </div>
+        <div class="hours-card">
+          <i class="fas fa-calendar-check"></i>
+          <h4>Outpatient Services</h4>
+          <ul>
+            <li><span>Monday - Friday</span><span>7:00 AM - 7:00 PM</span></li>
+            <li><span>Saturday</span><span>8:00 AM - 4:00 PM</span></li>
+            <li><span>Sunday</span><span>Closed</span></li>
+          </ul>
+        </div>
+        <div class="hours-card">
+          <i class="fas fa-flask"></i>
+          <h4>Laboratory & Imaging</h4>
+          <ul>
+            <li><span>Monday - Friday</span><span>6:30 AM - 6:00 PM</span></li>
+            <li><span>Saturday</span><span>7:00 AM - 2:00 PM</span></li>
+            <li><span>Sunday</span><span>Closed</span></li>
+          </ul>
+        </div>
+        <div class="hours-card">
+          <i class="fas fa-prescription-bottle"></i>
+          <h4>Greyson Pharmacy</h4>
+          <ul>
+            <li><span>Monday - Friday</span><span>8:00 AM - 8:00 PM</span></li>
+            <li><span>Saturday - Sunday</span><span>9:00 AM - 5:00 PM</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Need Immediate Assistance?</h2>
+      <p style="font-size: 1.1rem; margin: 20px auto; max-width: 600px;">Our Patient Navigator team is ready to help with appointment scheduling, insurance questions, and physician referrals.</p>
+      <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+        <a href="tel:7575558222" class="btn btn-outline-light" style="font-weight: 700;"><i class="fas fa-phone"></i> Call (757) 555-8222</a>
+        <a href="Portal.html" class="btn btn-outline-light" style="font-weight: 700;"><i class="fas fa-user-md"></i> Patient Portal</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#" class="nav-logo" style="color:white; display:inline-block; margin-bottom:20px;">Greyson<span>Medical</span></a>
+          <p>A leading academic medical center dedicated to improving the health of our community through innovation and excellence in care.</p>
+          <div class="social-icons">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-twitter"></i>
+            <i class="fab fa-linkedin"></i>
+            <i class="fab fa-instagram"></i>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Patient Resources</h4>
+          <ul>
+            <li><a href="About.html">Billing & Insurance</a></li>
+            <li><a href="Portal.html">Medical Records</a></li>
+            <li><a href="Portal.html">Patient Rights</a></li>
+            <li><a href="Portal.html">Financial Assistance</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Medical Services</h4>
+          <ul>
+            <li><a href="Services.html">Emergency Department</a></li>
+            <li><a href="Services.html">Cancer Institute</a></li>
+            <li><a href="Services.html">Women's Health</a></li>
+            <li><a href="Services.html">Children's Specialty</a></li>
+            <li><a href="Services.html">Surgery Center</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Main Campus</h4>
+          <p><i class="fas fa-map-pin"></i> 2000 Colonial Ave,<br>Norfolk, VA 23507</p>
+          <p style="margin-top:12px;"><i class="fas fa-phone"></i> (757) 555-8200</p>
+          <p><i class="fas fa-envelope"></i> care@greysonmedical.org</p>
+        </div>
+      </div>
+      <div style="border-top:1px solid #1e2a3a; padding-top:28px; text-align:center; font-size:0.75rem;">
+        <p>&copy; 2026 Greyson Medical Hospital Norfolk. Accredited by The Joint Commission. <br> 
+        <a href="#" style="color:inherit;">Privacy Policy</a> | <a href="#" style="color:inherit;">Terms of Service</a> | <a href="#" style="color:inherit;">Nondiscrimination Notice</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const toggleBtn = document.getElementById('mobileMenuBtn');
+      const navLinks = document.getElementById('navLinks');
+      if (toggleBtn && navLinks) {
+        toggleBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          navLinks.classList.toggle('active');
+          const icon = toggleBtn.querySelector('i');
+          if (navLinks.classList.contains('active')) {
+            icon.classList.remove('fa-bars');
+            icon.classList.add('fa-times');
+          } else {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        });
+        const allLinks = navLinks.querySelectorAll('a');
+        allLinks.forEach(link => {
+          link.addEventListener('click', function() {
+            navLinks.classList.remove('active');
+            const icon = toggleBtn.querySelector('i');
+            if(icon) {
+              icon.classList.remove('fa-times');
+              icon.classList.add('fa-bars');
+            }
+          });
+        });
+      }
+      window.addEventListener('resize', function() {
+        if (window.innerWidth > 992 && navLinks && navLinks.classList.contains('active')) {
+          navLinks.classList.remove('active');
+          const icon = toggleBtn.querySelector('i');
+          if(icon) {
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+          }
+        }
+      });
+
+      // Form submission handler
+      const form = document.getElementById('contactForm');
+      const successMsg = document.getElementById('formSuccess');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          // Simple validation
+          const name = document.getElementById('fullName').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const message = document.getElementById('message').value.trim();
+          if (name && email && message) {
+            successMsg.style.display = 'block';
+            form.reset();
+            setTimeout(() => {
+              successMsg.style.display = 'none';
+            }, 5000);
+          } else {
+            alert('Please fill in all required fields (*)');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
